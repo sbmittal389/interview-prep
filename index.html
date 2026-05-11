@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Platform Interview Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e17;
+  --bg2: #0f1623;
+  --bg3: #151d2e;
+  --card: #111827;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --accent: #00e5a0;
+  --accent2: #0ea5e9;
+  --accent3: #a78bfa;
+  --text: #f0f4ff;
+  --muted: #8892a4;
+  --muted2: #5c6778;
+  --easy: #22c55e;
+  --easy-bg: rgba(34,197,94,0.1);
+  --med: #f59e0b;
+  --med-bg: rgba(245,158,11,0.1);
+  --hard: #ef4444;
+  --hard-bg: rgba(239,68,68,0.1);
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Sora', sans-serif;
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Grid background ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Glow blobs ─── */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+.blob-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; right: -100px; }
+.blob-2 { width: 500px; height: 500px; background: var(--accent2); bottom: 100px; left: -150px; }
+
+/* ─── Layout ─── */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Header ─── */
+header {
+  padding: 60px 0 40px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,229,160,0.08);
+  border: 1px solid rgba(0,229,160,0.25);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  margin-bottom: 24px;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+h1 {
+  font-family: var(--mono);
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+h1 .line1 { color: var(--text); }
+h1 .accent { color: var(--accent); }
+
+.subtitle {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto 36px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ─── Stats bar ─── */
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  overflow: hidden;
+  max-width: 600px;
+  margin: 0 auto 48px;
+}
+
+.stat-item {
+  flex: 1;
+  padding: 16px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.stat-item:last-child { border-right: none; }
+
+.stat-num {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+}
+.stat-num.green { color: var(--easy); }
+.stat-num.amber { color: var(--med); }
+.stat-num.red { color: var(--hard); }
+.stat-lbl {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* ─── Controls ─── */
+.controls {
+  margin-bottom: 28px;
+}
+
+.search-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted2);
+  font-size: 18px;
+  pointer-events: none;
+}
+#search {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 12px 16px 12px 44px;
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+#search::placeholder { color: var(--muted2); }
+#search:focus { border-color: var(--accent); }
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.filter-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted2);
+  letter-spacing: 0.05em;
+  margin-right: 4px;
+}
+
+.pill {
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active {
+  background: rgba(0,229,160,0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ─── Difficulty filter ─── */
+.diff-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.diff-pill {
+  padding: 5px 12px;
+  border-radius: 100px;
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-family: var(--mono);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.diff-pill.all { border-color: var(--border2); color: var(--muted); }
+.diff-pill.all.active { border-color: var(--muted); color: var(--text); background: rgba(255,255,255,0.06); }
+.diff-pill.easy { border-color: rgba(34,197,94,0.3); color: var(--easy); }
+.diff-pill.easy.active { background: var(--easy-bg); border-color: var(--easy); }
+.diff-pill.med { border-color: rgba(245,158,11,0.3); color: var(--med); }
+.diff-pill.med.active { background: var(--med-bg); border-color: var(--med); }
+.diff-pill.hard { border-color: rgba(239,68,68,0.3); color: var(--hard); }
+.diff-pill.hard.active { background: var(--hard-bg); border-color: var(--hard); }
+
+/* ─── Sections ─── */
+.sections { display: flex; flex-direction: column; gap: 12px; padding-bottom: 60px; }
+
+.section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.section:hover { border-color: var(--border2); }
+
+.sec-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  cursor: pointer;
+  user-select: none;
+  gap: 12px;
+}
+
+.sec-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sec-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.sec-name {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.sec-count {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 100px;
+  margin-left: 8px;
+  background: rgba(255,255,255,0.06);
+  color: var(--muted);
+}
+
+.sec-progress {
+  flex: 1;
+  max-width: 200px;
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.sec-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.chevron {
+  color: var(--muted2);
+  font-size: 12px;
+  transition: transform 0.25s;
+  flex-shrink: 0;
+}
+.chevron.open { transform: rotate(180deg); }
+
+.questions {
+  border-top: 1px solid var(--border);
+  display: none;
+}
+.questions.open { display: block; }
+
+/* ─── Question item ─── */
+.q-item {
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+  position: relative;
+}
+.q-item:last-child { border-bottom: none; }
+.q-item:hover { background: rgba(255,255,255,0.02); }
+
+.q-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.q-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; }
+
+.done-btn {
+  width: 20px; height: 20px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border2);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  color: transparent;
+}
+.done-btn.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.q-text {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text);
+  font-weight: 400;
+}
+.q-text.done-text { opacity: 0.4; text-decoration: line-through; }
+
+.q-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.diff-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 100px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.diff-tag.easy { background: var(--easy-bg); color: var(--easy); border: 1px solid rgba(34,197,94,0.2); }
+.diff-tag.med  { background: var(--med-bg);  color: var(--med);  border: 1px solid rgba(245,158,11,0.2); }
+.diff-tag.hard { background: var(--hard-bg); color: var(--hard); border: 1px solid rgba(239,68,68,0.2); }
+
+.hint-box {
+  background: rgba(255,255,255,0.03);
+  border-left: 2px solid rgba(0,229,160,0.35);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 8px;
+}
+.hint-box strong {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ─── Progress tracker (sticky) ─── */
+.progress-bar-wrap {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  background: rgba(10,14,23,0.9);
+  border-top: 1px solid var(--border);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.progress-info {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.progress-info span { color: var(--accent); }
+.progress-track {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+.reset-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted2);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.reset-btn:hover { color: var(--text); border-color: var(--border2); }
+
+/* ─── Empty state ─── */
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted2);
+}
+.empty-icon { font-size: 40px; margin-bottom: 16px; }
+.empty h3 { font-family: var(--mono); font-size: 16px; color: var(--muted); margin-bottom: 8px; }
+
+/* ─── Responsive ─── */
+@media (max-width: 600px) {
+  .stats-bar { flex-wrap: wrap; }
+  .stat-item { min-width: 45%; }
+  .sec-progress { display: none; }
+  .q-top { flex-direction: column; }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<div class="container">
+  <header>
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Data Platform &amp; Infrastructure · Interview Prep
+    </div>
+    <h1>
+      <div class="line1">Crack the</div>
+      <div class="accent">Data Engineering</div>
+      <div class="line1">Interview</div>
+    </h1>
+    <p class="subtitle">60 real-world technical questions across 8 topic areas — from scenario-based system design to coding algorithms. Track your progress as you practice.</p>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-num" id="s-total">60</div>
+        <div class="stat-lbl">Questions</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="s-topics">8</div>
+        <div class="stat-lbl">Topics</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num green" id="s-easy">18</div>
+        <div class="stat-lbl">Easy</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num amber" id="s-med">22</div>
+        <div class="stat-lbl">Medium</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num red" id="s-hard">20</div>
+        <div class="stat-lbl">Hard</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search" placeholder="Search questions, hints, or topics...">
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">TOPIC:</span>
+      <button class="pill active" data-topic="all">All</button>
+    </div>
+    <div class="diff-row">
+      <span class="filter-label" style="font-family:var(--mono);font-size:11px;color:var(--muted2);letter-spacing:.05em;align-self:center">LEVEL:</span>
+      <button class="diff-pill all active" data-diff="all">All</button>
+      <button class="diff-pill easy" data-diff="easy">Easy</button>
+      <button class="diff-pill med" data-diff="med">Medium</button>
+      <button class="diff-pill hard" data-diff="hard">Hard</button>
+    </div>
+  </div>
+
+  <div class="sections" id="sections"></div>
+</div>
+
+<!-- Progress bar -->
+<div class="progress-bar-wrap">
+  <div class="progress-info"><span id="done-count">0</span> / <span id="done-total">60</span> done</div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+  <button class="reset-btn" onclick="resetProgress()">↺ Reset</button>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    id: "scenario",
+    label: "Scenario-based problems",
+    icon: "💡",
+    iconBg: "rgba(0,229,160,0.1)",
+    accentColor: "#00e5a0",
+    qs: [
+      { id:"sc1", d:"hard", q:"You have a CSV with 100 GB of data and need to process it quickly. Walk me through your approach.", hint:"Think: chunked reads with pandas (chunksize=10000), Dask/Ray for parallel single-machine, Spark for distributed. Convert to Parquet first for columnar read speedups. Cloud: drop to S3 → Athena/BigQuery. Key insight: ask if one-time or recurring — affects architecture choice." },
+      { id:"sc2", d:"hard", q:"A daily pipeline that normally takes 2 hours suddenly starts taking 8 hours. How do you debug it?", hint:"Check: data volume spike (row counts), skewed partitions (Spark UI stage breakdown), slow stage in DAG, network/disk I/O bottleneck, missing index after schema change, executor OOM causing spill to disk." },
+      { id:"sc3", d:"med", q:"Design a real-time dashboard for 1 million events per second. What is your architecture?", hint:"Kafka → Flink/Spark Streaming → ClickHouse or Druid → WebSocket push to UI. Handle late data with watermarks, windowing strategies, backpressure with Kafka consumer lag monitoring." },
+      { id:"sc4", d:"hard", q:"Your Spark job fails with an OOM error on the executor. What are the possible causes and how do you fix each?", hint:"Skewed joins (salting), too-small executor memory, large shuffles, collecting large datasets to driver (avoid .collect()), broadcast threshold too low, too many partitions causing overhead." },
+      { id:"sc5", d:"med", q:"How would you migrate a 50 TB on-prem data warehouse to the cloud with near-zero downtime?", hint:"Shadow write phase, dual-read validation, CDC for live data sync, validation checksums row counts + hash, traffic cutover with feature flag, rollback plan ready." },
+      { id:"sc6", d:"easy", q:"You need to deduplicate 500 million rows efficiently across a distributed system. What are your options?", hint:"Window functions (ROW_NUMBER OVER PARTITION), hash-based dedup in Spark, bloom filters for approximate dedup (HyperLogLog), partition by key then aggregate, Delta Lake MERGE." },
+      { id:"sc7", d:"med", q:"How do you handle a sudden 10x spike in data ingestion without losing any records?", hint:"Kafka as a buffer (increase partition count), auto-scaling consumers, backpressure signaling, dead letter queue for failed records, alerting on consumer lag." },
+    ]
+  },
+  {
+    id: "distributed",
+    label: "Distributed systems",
+    icon: "🔗",
+    iconBg: "rgba(14,165,233,0.1)",
+    accentColor: "#0ea5e9",
+    qs: [
+      { id:"ds1", d:"hard", q:"Explain the CAP theorem and give a real-world example for each trade-off. Is the theorem still relevant?", hint:"Cassandra (AP), HBase (CP), traditional RDBMS single-node (CA). Discuss PACELC as a more nuanced extension. CAP is often misunderstood — real systems are configurable." },
+      { id:"ds2", d:"hard", q:"What is consistent hashing and why is it used in distributed caches?", hint:"Maps both data and nodes to a ring. Minimizes key remapping when nodes join or leave. Virtual nodes (vnodes) for load balancing. Used in Dynamo, Cassandra, Redis Cluster." },
+      { id:"ds3", d:"med", q:"Explain how Kafka achieves fault tolerance and exactly-once semantics.", hint:"Replication factor + ISR (in-sync replicas), idempotent producers (enable.idempotence=true), transactional API (begin/commitTransaction), consumer group offsets committed transactionally." },
+      { id:"ds4", d:"hard", q:"What is the difference between at-least-once, at-most-once, and exactly-once delivery? When is exactly-once not worth it?", hint:"Trade-offs in retries, idempotency, two-phase commit cost. Exactly-once is expensive — often overkill for analytics (duplicates are filtered at query time). Critical for financial transactions." },
+      { id:"ds5", d:"med", q:"How does Spark handle data skew in joins? What changed in Spark 3.x?", hint:"Manual: salting, broadcast join for small tables. Spark 3.x: Adaptive Query Execution (AQE) with skew join optimization, dynamic partition coalescing, automatic broadcast." },
+      { id:"ds6", d:"easy", q:"What is a distributed transaction and what problems does it solve? Name the failure modes.", hint:"2PC (two-phase commit): blocking on coordinator failure, network partition. Saga pattern: compensating transactions, no global lock. Eventual consistency via event sourcing." },
+      { id:"ds7", d:"med", q:"Explain leader election in distributed systems. How does Zookeeper implement it vs. Raft?", hint:"Zookeeper: ephemeral sequential nodes + watches. Raft: log replication, term numbers, majority quorum. etcd uses Raft. Raft is simpler to understand and reason about." },
+    ]
+  },
+  {
+    id: "db",
+    label: "Databases & storage",
+    icon: "🗄️",
+    iconBg: "rgba(167,139,250,0.1)",
+    accentColor: "#a78bfa",
+    qs: [
+      { id:"db1", d:"easy", q:"When would you choose a column-oriented database over a row-oriented one?", hint:"OLAP workloads: aggregations across few columns on many rows. Columnar: better compression (same type data), vectorized execution, predicate pushdown. Row better for OLTP transactional updates." },
+      { id:"db2", d:"med", q:"Explain the difference between Parquet, Avro, and ORC. When do you use each?", hint:"Parquet: columnar, best for Spark/Athena analytics, great compression. Avro: row-based, schema evolution (JSON schema), best for Kafka streaming. ORC: columnar, optimized for Hive, better ACID." },
+      { id:"db3", d:"hard", q:"How does a B-tree index work internally? Why might a hash index outperform it for certain queries?", hint:"B-tree: balanced tree, O(log n), supports range queries, ordered scans. Hash index: O(1) point lookup, no range support, no ordering. Index selectivity and cardinality matter for optimizer." },
+      { id:"db4", d:"med", q:"What is the difference between table partitioning and sharding? Give an example of each.", hint:"Partitioning: splits within one logical DB (range partition by date, hash by user_id, list by region). Sharding: splits across multiple physical DB instances. Sharding adds application-level complexity." },
+      { id:"db5", d:"hard", q:"Explain MVCC (Multi-Version Concurrency Control). How does PostgreSQL implement it and what are the downsides?", hint:"Each transaction sees a consistent snapshot — writers don't block readers. Postgres: dead tuple accumulation, VACUUM to reclaim space. Downside: bloat, long-running transactions block VACUUM." },
+      { id:"db6", d:"med", q:"What is Delta Lake and how does it add ACID guarantees on top of object storage like S3?", hint:"Transaction log (JSON _delta_log), optimistic concurrency control, time travel (restore to version), schema enforcement/evolution, Z-ordering for data skipping, OPTIMIZE for compaction." },
+      { id:"db7", d:"easy", q:"What is a slowly changing dimension (SCD)? Name the types and when to use each.", hint:"Type 1: overwrite (no history). Type 2: new row + start/end dates + current flag (most common, full history). Type 3: add prev_value column (limited history). Type 4: separate history table." },
+      { id:"db8", d:"med", q:"How does an LSM-tree differ from a B-tree and what workloads is it optimized for?", hint:"LSM-tree: write-optimized. Writes go to in-memory memtable, flushed to sorted SSTables, merged via compaction. Used in Cassandra, RocksDB, HBase. B-tree: read-optimized, in-place updates." },
+    ]
+  },
+  {
+    id: "pipeline",
+    label: "Data pipelines & ETL",
+    icon: "⚙️",
+    iconBg: "rgba(245,158,11,0.1)",
+    accentColor: "#f59e0b",
+    qs: [
+      { id:"pl1", d:"easy", q:"What is the difference between ETL and ELT? When is ELT preferred and what enabled the shift?", hint:"ELT preferred with cloud warehouses (BigQuery, Snowflake, Redshift) — cheap compute, schema-on-read, dbt for transformation. ETL still better when data must be cleaned before landing for compliance." },
+      { id:"pl2", d:"med", q:"How do you handle schema evolution in a production data pipeline without breaking downstream consumers?", hint:"Schema registry (Confluent Schema Registry) with backward/forward compatibility modes. Avro/Protobuf versioning. dbt schema tests. Additive-only changes. Expand-contract migration pattern." },
+      { id:"pl3", d:"hard", q:"Design a fully idempotent pipeline that can be safely retried any number of times on failure.", hint:"Unique run_id per execution, write to staging partition first, atomic swap or MERGE on completion, checkpointing at stage boundaries, dead-letter queue for poison records, deterministic transforms." },
+      { id:"pl4", d:"med", q:"How would you implement data quality checks at scale in a production pipeline?", hint:"Great Expectations or dbt tests for schema/stats validation, anomaly detection on row counts and null rates, SLA alerting (PagerDuty), quarantine bad records to separate table, lineage tracking." },
+      { id:"pl5", d:"easy", q:"What is a DAG in workflow orchestration? How does Airflow differ from Prefect or Dagster?", hint:"DAG: tasks as nodes, dependencies as directed edges, no cycles. Airflow: scheduler-centric, push-based. Prefect: flow-centric, dynamic tasks. Dagster: asset-oriented, type system, built-in testing." },
+      { id:"pl6", d:"hard", q:"How do you handle late-arriving data in a streaming pipeline? What are the trade-offs?", hint:"Event time vs processing time distinction. Watermarks in Flink (allowed lateness). Reprocessing with Lambda architecture. Kappa architecture avoids batch layer. Trade-off: latency vs completeness." },
+      { id:"pl7", d:"med", q:"Explain the difference between micro-batch and true event-at-a-time streaming.", hint:"Spark Structured Streaming: micro-batch (default), good throughput. Flink: event-at-a-time, true streaming, lower latency. Spark also has continuous mode. Trade-off: latency vs operational simplicity." },
+      { id:"pl8", d:"med", q:"What is Change Data Capture (CDC) and how is it implemented in practice?", hint:"Captures insert/update/delete from DB transaction log. Tools: Debezium (log-based, reads Postgres WAL), AWS DMS, Fivetran. Log-based CDC vs trigger-based. Output to Kafka topics per table." },
+    ]
+  },
+  {
+    id: "infra",
+    label: "Infrastructure & DevOps",
+    icon: "🖥️",
+    iconBg: "rgba(239,68,68,0.1)",
+    accentColor: "#ef4444",
+    qs: [
+      { id:"in1", d:"easy", q:"What is Infrastructure as Code? Compare Terraform, Pulumi, and AWS CDK.", hint:"Reproducible, version-controlled, auditable infra. Terraform: HCL, cloud-agnostic, mature. Pulumi: real programming languages (Python/TS). CDK: AWS-specific, constructs model. All use state files." },
+      { id:"in2", d:"med", q:"Explain how Kubernetes manages resource scheduling. What happens when a node runs out of resources?", hint:"kube-scheduler: requests vs limits, node affinity/anti-affinity, taints/tolerations. When node full: pods with no requests evicted first, then by QoS class (BestEffort → Burstable → Guaranteed)." },
+      { id:"in3", d:"hard", q:"How would you design a multi-region active-active data infrastructure for a global product?", hint:"Conflict resolution strategy (last-write-wins, CRDTs), replication lag handling, data sovereignty laws (GDPR), global load balancing (Anycast), eventual consistency model, cross-region latency budget." },
+      { id:"in4", d:"med", q:"When does horizontal scaling fail? What architectures force you to scale vertically?", hint:"Stateful apps (session affinity), single-writer DBs, monolithic file systems, distributed coordination overhead exceeding benefit, strong consistency requirements across nodes." },
+      { id:"in5", d:"hard", q:"How do you implement zero-downtime deployments for a data platform with active consumers?", hint:"Blue-green: parallel environments, DNS cutover. Canary: gradual traffic shift with metrics gates. Schema changes: expand-contract (add new column, migrate, drop old). Consumer group rebalancing strategy." },
+      { id:"in6", d:"med", q:"What is a service mesh and when would you use one for a data platform?", hint:"Istio/Linkerd: sidecar proxies for mTLS, circuit breaking, retries, distributed tracing. Useful for microservices with complex service-to-service auth. Adds latency — overkill for simple architectures." },
+      { id:"in7", d:"easy", q:"Explain the difference between object storage, block storage, and file storage. Which is best for a data lake?", hint:"Object (S3/GCS): cheap, infinitely scalable, HTTP API, metadata — best for data lakes. Block (EBS): low-latency, for databases. File (EFS/NFS): POSIX-compatible, for shared filesystems." },
+    ]
+  },
+  {
+    id: "perf",
+    label: "Performance & optimization",
+    icon: "⚡",
+    iconBg: "rgba(34,197,94,0.1)",
+    accentColor: "#22c55e",
+    qs: [
+      { id:"pf1", d:"med", q:"A SQL query with multiple JOINs is running slowly. Walk me through your optimization process.", hint:"EXPLAIN ANALYZE first. Check: missing indexes, join order (filter early), large intermediate result sets, predicate pushdown, partition pruning, consider materialized views, rewrite with CTEs or subquery." },
+      { id:"pf2", d:"hard", q:"What is data skew in distributed processing? How do you detect it and what are the fixes?", hint:"Detection: Spark UI task duration variance, long-tail tasks, one executor at 100% CPU. Fixes: salting keys, repartition, broadcast small tables, AQE skew join (Spark 3+), custom partitioner." },
+      { id:"pf3", d:"med", q:"Explain caching strategies: LRU, LFU, ARC. Compare write-through, write-back, and write-around.", hint:"LRU: recency bias. LFU: frequency bias. ARC: adaptive, combines both. Write-through: consistent, slower writes. Write-back: fast writes, data loss risk. Write-around: skip cache for write-once data." },
+      { id:"pf4", d:"easy", q:"What is query predicate pushdown and why does it dramatically improve performance in columnar formats?", hint:"Filter applied at the storage layer before data loads into memory. Parquet/ORC support it natively — skip entire row groups. Combined with column pruning: only read what you need, when you need it." },
+      { id:"pf5", d:"hard", q:"How would you optimize a Spark job that reads 10 TB of Parquet daily and takes 4 hours?", hint:"Partition pruning (ensure query filters match partition columns), avoid small files (coalesce/repartition before write), Z-ordering/data skipping, cache hot intermediate datasets, AQE, broadcast small dims." },
+      { id:"pf6", d:"med", q:"What is compaction in storage systems? When do you trigger it and what is the cost?", hint:"Merge small files in Delta/Iceberg, compact SSTables in HBase/Cassandra. Reduces read amplification. Cost: CPU + I/O during compaction, brief performance impact. Trigger: file count threshold or schedule." },
+    ]
+  },
+  {
+    id: "cloud",
+    label: "Cloud & data warehousing",
+    icon: "☁️",
+    iconBg: "rgba(14,165,233,0.08)",
+    accentColor: "#38bdf8",
+    qs: [
+      { id:"cl1", d:"easy", q:"What is the difference between Snowflake's virtual warehouses and a traditional MPP database like Redshift?", hint:"Snowflake: compute/storage separation, instant auto-suspend/resume, multi-cluster for concurrency, per-second billing. Redshift: tightly coupled compute+storage (RA3 adds separation), node-based pricing." },
+      { id:"cl2", d:"med", q:"How does BigQuery achieve fast query performance without traditional indexes?", hint:"Columnar storage (Capacitor format), Dremel execution engine (hierarchical aggregation), automatic partitioning and clustering, slot-based compute allocation, Colossus distributed storage." },
+      { id:"cl3", d:"hard", q:"Design a cost-efficient lakehouse architecture on AWS for a 100 TB/month data pipeline.", hint:"S3 + Delta Lake or Iceberg (table format), Glue Data Catalog, EMR Serverless or Athena for query, S3 Intelligent-Tiering, Redshift Spectrum for BI, Graviton instances for EMR compute savings." },
+      { id:"cl4", d:"med", q:"What is the difference between table clustering and partitioning in Snowflake and BigQuery?", hint:"Partitioning: coarse-grained, query-time metadata pruning, one column. Clustering: fine-grained, sorts data within partitions/micro-partitions, multiple columns. Both reduce data scanned." },
+      { id:"cl5", d:"hard", q:"How would you implement cross-cloud data sharing with minimal latency and cost?", hint:"Delta Sharing (open protocol, no copy), Snowflake Secure Data Sharing, Apache Iceberg REST catalog, minimize cross-cloud egress (expensive), data proximity — keep consumers near producers." },
+      { id:"cl6", d:"med", q:"What is Apache Iceberg and why is it replacing Hive table format in modern data lakes?", hint:"Open table format. Hidden partitioning (no user-facing partition column), partition evolution without rewrites, row-level deletes (copy-on-write vs merge-on-read), time travel, schema evolution, ACID." },
+      { id:"cl7", d:"easy", q:"Explain the difference between a data lake, data warehouse, and lakehouse. When is each appropriate?", hint:"Data lake: raw, schema-on-read, cheap, flexible. Data warehouse: structured, schema-on-write, fast queries, expensive. Lakehouse: best of both — ACID, schema enforcement on object storage (Delta/Iceberg)." },
+    ]
+  },
+  {
+    id: "coding",
+    label: "Coding & algorithms",
+    icon: "💻",
+    iconBg: "rgba(167,139,250,0.08)",
+    accentColor: "#c4b5fd",
+    qs: [
+      { id:"cd1", d:"easy", q:"Write Python code to process a 100 GB CSV in chunks without loading it into memory. How do you parallelize it?", hint:"pd.read_csv(path, chunksize=50000) in a for loop. Parallelize: multiprocessing.Pool with each chunk, or Dask (dd.read_csv with blocksize='128MB'). Write results incrementally, avoid .apply() — use vectorized ops." },
+      { id:"cd2", d:"med", q:"Given a continuous stream of integers, find the running median at any point in time. What is the time complexity?", hint:"Two heaps: max-heap for lower half, min-heap for upper half. Balance heaps on each insert. O(log n) insert, O(1) median. Space O(n). Alternative: order-statistic tree for O(log n) median." },
+      { id:"cd3", d:"hard", q:"Implement a distributed rate limiter for an API that handles 10,000 requests per second across 50 servers.", hint:"Token bucket in Redis with INCR + EXPIRE. Use Lua script for atomicity (check-then-decrement). Sliding window log with sorted sets. Redis Cluster for HA. Local in-memory cache + periodic Redis sync for lower latency." },
+      { id:"cd4", d:"med", q:"Write a SQL query to find the top 3 products by revenue in each category, including ties.", hint:"Use RANK() (includes ties, skips numbers) vs DENSE_RANK() (includes ties, no skip) vs ROW_NUMBER() (no ties). RANK() OVER (PARTITION BY category ORDER BY revenue DESC) then WHERE rank <= 3." },
+      { id:"cd5", d:"hard", q:"How would you implement an efficient consistent cache invalidation strategy across 20 microservices?", hint:"Event-driven invalidation via Kafka (publish invalidation events). Cache-aside pattern. TTL as safety net. Saga for distributed invalidation. Tag-based invalidation groups. Version-based cache keys for zero-downtime deploys." },
+      { id:"cd6", d:"easy", q:"What is the time and space complexity of common operations in a hash map? What causes worst-case performance?", hint:"Average: O(1) insert/lookup/delete. Worst: O(n) due to hash collisions (all keys in one bucket). Good hash function + load factor (typically 0.75) + resizing prevents this. Python dict uses open addressing." },
+      { id:"cd7", d:"med", q:"Given a list of log entries with timestamps, find the top 10 most frequent IP addresses in O(n) time.", hint:"Single pass with Counter (hash map of ip → count). Then heapq.nlargest(10, counter.items(), key=lambda x: x[1]). O(n) for counting + O(n log 10) for heap = O(n) effectively." },
+    ]
+  }
+];
+
+let activeTopicFilter = "all";
+let activeDiffFilter = "all";
+let searchTerm = "";
+let doneSet = new Set(JSON.parse(localStorage.getItem("done") || "[]"));
+
+function init() {
+  // Build topic pills
+  const filterRow = document.querySelector(".filter-row");
+  QUESTIONS.forEach(sec => {
+    const btn = document.createElement("button");
+    btn.className = "pill";
+    btn.dataset.topic = sec.id;
+    btn.textContent = sec.label;
+    btn.onclick = () => {
+      activeTopicFilter = sec.id;
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    };
+    filterRow.appendChild(btn);
+  });
+  // All pill
+  filterRow.querySelector("[data-topic='all']").onclick = function() {
+    activeTopicFilter = "all";
+    document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    this.classList.add("active");
+    render();
+  };
+  // Diff pills
+  document.querySelectorAll(".diff-pill").forEach(btn => {
+    btn.onclick = () => {
+      activeDiffFilter = btn.dataset.diff;
+      document.querySelectorAll(".diff-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    };
+  });
+  // Search
+  document.getElementById("search").addEventListener("input", e => {
+    searchTerm = e.target.value.toLowerCase();
+    render();
+  });
+
+  render();
+  updateProgress();
+}
+
+function render() {
+  const container = document.getElementById("sections");
+  container.innerHTML = "";
+  const term = searchTerm;
+  let totalV = 0, easyV = 0, medV = 0, hardV = 0;
+  const secs = activeTopicFilter === "all" ? QUESTIONS : QUESTIONS.filter(s => s.id === activeTopicFilter);
+
+  secs.forEach(sec => {
+    let qs = sec.qs;
+    if (activeDiffFilter !== "all") qs = qs.filter(q => q.d === activeDiffFilter);
+    if (term) qs = qs.filter(q => q.q.toLowerCase().includes(term) || q.hint.toLowerCase().includes(term));
+    if (!qs.length) return;
+
+    totalV += qs.length;
+    easyV += qs.filter(q => q.d === "easy").length;
+    medV += qs.filter(q => q.d === "med").length;
+    hardV += qs.filter(q => q.d === "hard").length;
+
+    const doneCnt = qs.filter(q => doneSet.has(q.id)).length;
+    const pct = qs.length ? Math.round((doneCnt / qs.length) * 100) : 0;
+
+    const wrap = document.createElement("div");
+    wrap.className = "section";
+
+    wrap.innerHTML = `
+      <div class="sec-header" onclick="toggleSection(this)">
+        <div class="sec-left">
+          <div class="sec-icon" style="background:${sec.iconBg}">${sec.icon}</div>
+          <div>
+            <div class="sec-name">${sec.label}<span class="sec-count">${qs.length}</span></div>
+          </div>
+        </div>
+        <div class="sec-progress" style="margin-right:16px">
+          <div class="sec-progress-fill" style="width:${pct}%;background:${sec.accentColor}"></div>
+        </div>
+        <svg class="chevron open" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <div class="questions open" id="q-${sec.id}"></div>
+    `;
+
+    const qContainer = wrap.querySelector(`#q-${sec.id}`);
+    qs.forEach(q => {
+      const isDone = doneSet.has(q.id);
+      const item = document.createElement("div");
+      item.className = "q-item";
+      const diffLabel = {easy:"Easy", med:"Medium", hard:"Hard"}[q.d];
+      item.innerHTML = `
+        <div class="q-top">
+          <div class="q-left">
+            <button class="done-btn ${isDone ? 'checked' : ''}" onclick="toggleDone('${q.id}', this)" title="Mark as done">✓</button>
+            <div class="q-text ${isDone ? 'done-text' : ''}">${q.q}</div>
+          </div>
+          <div class="q-right">
+            <span class="diff-tag ${q.d}">${diffLabel}</span>
+          </div>
+        </div>
+        <div class="hint-box"><strong>HINT</strong>${q.hint}</div>
+      `;
+      qContainer.appendChild(item);
+    });
+
+    container.appendChild(wrap);
+  });
+
+  // Update stats
+  document.getElementById("s-total").textContent = totalV;
+  document.getElementById("s-topics").textContent = secs.length;
+  document.getElementById("s-easy").textContent = easyV;
+  document.getElementById("s-med").textContent = medV;
+  document.getElementById("s-hard").textContent = hardV;
+
+  if (!totalV) {
+    container.innerHTML = `<div class="empty"><div class="empty-icon">🔍</div><h3>No questions match</h3><p style="font-size:14px">Try a different search or filter.</p></div>`;
+  }
+
+  updateProgress();
+}
+
+function toggleSection(header) {
+  const qDiv = header.nextElementSibling;
+  const chevron = header.querySelector(".chevron");
+  qDiv.classList.toggle("open");
+  chevron.classList.toggle("open");
+}
+
+function toggleDone(id, btn) {
+  if (doneSet.has(id)) {
+    doneSet.delete(id);
+    btn.classList.remove("checked");
+    btn.closest(".q-item").querySelector(".q-text").classList.remove("done-text");
+  } else {
+    doneSet.add(id);
+    btn.classList.add("checked");
+    btn.closest(".q-item").querySelector(".q-text").classList.add("done-text");
+  }
+  localStorage.setItem("done", JSON.stringify([...doneSet]));
+  updateProgress();
+}
+
+function updateProgress() {
+  const allIds = QUESTIONS.flatMap(s => s.qs.map(q => q.id));
+  const total = allIds.length;
+  const done = allIds.filter(id => doneSet.has(id)).length;
+  document.getElementById("done-count").textContent = done;
+  document.getElementById("done-total").textContent = total;
+  document.getElementById("progress-fill").style.width = total ? `${Math.round((done/total)*100)}%` : "0%";
+}
+
+function resetProgress() {
+  if (!confirm("Reset all progress? This cannot be undone.")) return;
+  doneSet.clear();
+  localStorage.setItem("done", "[]");
+  render();
+}
+
+init();
+</script>
+</body>
+</html>
